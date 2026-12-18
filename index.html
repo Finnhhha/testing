@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nelson's Ice Cream — Classic Vanilla | Stillwater, MN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --cream: #faf5eb;
+      --bean: #f2e6ce;
+      --card: #fffdf8;
+      --ink: #231b15;
+      --ink-muted: #5c4e43;
+      --caramel: #b56a2b;
+      --caramel-dark: #8f4f1c;
+      --mint: #3a5a40;
+      --mint-soft: #e6efe7;
+      --border: #e3d5be;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.2;
+    }
+
+    .status-banner {
+      background-color: var(--mint);
+      color: #f7f4ec;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    .status-banner strong {
+      color: #f4d8b4;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 245, 235, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--caramel);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--caramel);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      color: var(--ink-muted);
+      max-width: 640px;
+      font-size: 1.05rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      padding-top: 64px;
+      padding-bottom: 72px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.9rem);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 em {
+      color: var(--caramel);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: var(--ink-muted);
+      font-size: 1.12rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s, background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--caramel);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--caramel-dark);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bean);
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, var(--card) 0%, var(--bean) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(35, 27, 21, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--mint-soft);
+      color: var(--mint);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .scoop-illustration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 12px 0 22px;
+    }
+
+    .scoop-ball {
+      width: 112px;
+      height: 82px;
+      border-radius: 56px 56px 46px 46px;
+      background: radial-gradient(circle at 35% 30%, #fffef9 0%, #f5e6ca 68%, #e4caa0 100%);
+      border: 1px solid #dcc49e;
+      box-shadow: inset -6px -8px 14px rgba(181, 106, 43, 0.12);
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .scoop-ball + .scoop-ball {
+      margin-top: -22px;
+    }
+
+    .scoop-ball::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(#4a3525 1px, transparent 1px),
+        radial-gradient(#4a3525 1px, transparent 1px);
+      background-size: 28px 24px;
+      background-position: 8px 12px, 22px 20px;
+      opacity: 0.25;
+      border-radius: inherit;
+    }
+
+    .cone {
+      width: 0;
+      height: 0;
+      border-left: 44px solid transparent;
+      border-right: 44px solid transparent;
+      border-top: 96px solid #c98b49;
+      margin-top: -12px;
+      filter: drop-shadow(0 8px 12px rgba(35, 27, 21, 0.14));
+    }
+
+    .hero-card-meta {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    .bg-bean {
+      background-color: var(--bean);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 10px 24px rgba(35, 27, 21, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      margin-top: 36px;
+      align-items: start;
+    }
+
+    .studio-controls {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .control-group {
+      margin-bottom: 24px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .option-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background-color: var(--cream);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--caramel);
+    }
+
+    .chip[aria-pressed="true"] {
+      background-color: var(--caramel);
+      border-color: var(--caramel);
+      color: #fff;
+    }
+
+    .studio-preview {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(35, 27, 21, 0.06);
+    }
+
+    .preview-stage {
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 16px 0 8px;
+    }
+
+    .vessel-cup {
+      width: 118px;
+      height: 54px;
+      background: linear-gradient(180deg, #3a5a40 0%, #2b4430 100%);
+      border-radius: 8px 8px 26px 26px;
+      margin-top: -14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f4e9d8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .vessel-waffle {
+      width: 0;
+      height: 0;
+      border-left: 48px solid transparent;
+      border-right: 48px solid transparent;
+      border-top: 102px solid #c98b49;
+      margin-top: -12px;
+    }
+
+    .vessel-sugar {
+      width: 0;
+      height: 0;
+      border-left: 34px solid transparent;
+      border-right: 34px solid transparent;
+      border-top: 86px solid #d7a66c;
+      margin-top: -12px;
+    }
+
+    .topping-dot {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 24px;
+      border-radius: 50px 50px 24px 24px;
+      opacity: 0;
+      transition: opacity 0.25s ease, background-color 0.25s ease;
+    }
+
+    .preview-title {
+      font-size: 1.4rem;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+
+    .preview-note {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+      margin-top: 24px;
+    }
+
+    .visit-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .visit-list {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .visit-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.96rem;
+    }
+
+    .visit-list li:last-child {
+      border-bottom: none;
+    }
+
+    .visit-list strong {
+      display: inline-block;
+      min-width: 92px;
+      color: var(--ink);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bean);
+      padding: 36px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid-3,
+      .studio-grid,
+      .split-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="status-banner" role="status">
+    <strong>Seasonal Status Notice:</strong> Nelson's Ice Cream is currently listed as <strong>Temporarily Closed</strong>. Please check current updates before visiting 920 Olive St W, Stillwater, MN 55082.
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-name">Nelson's Ice Cream</span>
+        <span class="brand-sub">Stillwater, Minnesota • Since 1923</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <a href="#vanilla-story">The Vanilla Story</a>
+        <a href="#scoop-studio">Scoop &amp; Pairings</a>
+        <a href="#heritage">1923 Heritage</a>
+        <a href="#visit">Visit Stillwater</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <span class="section-label">Classic Midwest Scoop</span>
+        <h1>The Timeless Craft of <em>Vanilla</em> Ice Cream.</h1>
+        <p>
+          Celebrating pure, creamy vanilla and the old-school neighborhood spirit of Nelson's Ice Cream in Stillwater, Minnesota—where simple dairy craft and generous scoops have been a tradition since 1923.
+        </p>
+        <div class="btn-row">
+          <a href="#scoop-studio" class="btn btn-primary">Explore Vanilla Pairings</a>
+          <a href="#visit" class="btn btn-secondary">Location &amp; Visit Info</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Classic Vanilla Presentation">
+        <span class="badge">Stillwater Landmark • Est. 1923</span>
+        <div class="scoop-illustration" aria-hidden="true">
+          <div class="scoop-ball"></div>
+          <div class="scoop-ball"></div>
+          <div class="cone"></div>
+        </div>
+        <h3>Classic Double Vanilla</h3>
+        <p class="hero-card-meta">920 Olive St W, Stillwater, MN 55082</p>
+      </aside>
+    </section>
+
+    <section id="vanilla-story" class="bg-bean">
+      <div class="container">
+        <span class="section-label">The Purest Canvas</span>
+        <h2 class="section-title">Why Vanilla Always Wins</h2>
+        <p class="section-lead">
+          Great vanilla doesn't hide behind loud mix-ins. It stands on smooth dairy texture, warm vanilla bean aroma, and the joy of a classic roadside scoop.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Rich Creaminess &amp; Texture</h3>
+            <p>
+              Slow-churned body that stays velvety and structured from the first bite to the bottom of the cone—never icy, never heavy.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Aromatic Vanilla Depth</h3>
+            <p>
+              Warm, floral sweetness that shines all on its own or brings balance to rich hot fudge, tart berries, or freshly brewed espresso.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Generous Shack Portions</h3>
+            <p>
+              Rooted in the unmistakable tradition of stopping by a neighborhood ice cream shack in Stillwater for a scoop meant to be shared—or savored solo.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="scoop-studio" class="container">
+      <span class="section-label">Interactive Explorer</span>
+      <h2 class="section-title">Vanilla Scoop &amp; Pairing Studio</h2>
+      <p class="section-lead">
+        Customize your ideal classic vanilla setup to preview the stack and read a tasting note.
+      </p>
+
+      <div class="studio-grid">
+        <div class="studio-controls">
+          <div class="control-group">
+            <span class="control-label">1. Scoop Size</span>
+            <div class="option-row" data-group="size">
+              <button class="chip" type="button" data-value="single" aria-pressed="false">Single</button>
+              <button class="chip" type="button" data-value="double" aria-pressed="true">Double</button>
+              <button class="chip" type="button" data-value="monster" aria-pressed="false">Monster Shack Scoop</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">2. Vessel</span>
+            <div class="option-row" data-group="vessel">
+              <button class="chip" type="button" data-value="waffle" aria-pressed="true">Waffle Cone</button>
+              <button class="chip" type="button" data-value="sugar" aria-pressed="false">Sugar Cone</button>
+              <button class="chip" type="button" data-value="cup" aria-pressed="false">Cup</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">3. Vanilla Style / Pairing</span>
+            <div class="option-row" data-group="pairing">
+              <button class="chip" type="button" data-value="classic" aria-pressed="true">Pure Classic Vanilla</button>
+              <button class="chip" type="button" data-value="fudge" aria-pressed="false">Hot Fudge &amp; Vanilla</button>
+              <button class="chip" type="button" data-value="berry" aria-pressed="false">Berry &amp; Vanilla</button>
+              <button class="chip" type="button" data-value="affogato" aria-pressed="false">Affogato / Coffee</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-preview" aria-live="polite">
+          <div class="preview-stage" id="previewStage"></div>
+          <h3 class="preview-title" id="previewTitle">Double Pure Classic Vanilla in a Waffle Cone</h3>
+          <p class="preview-note" id="previewNote">
+            Crisp caramelized waffle cone meets two rich scoops of smooth vanilla—simple, balanced, and unmistakably nostalgic.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="heritage" class="bg-bean">
+      <div class="container">
+        <span class="section-label">Stillwater, Minnesota</span>
+        <h2 class="section-title">A Local Tradition Since 1923</h2>
+
+        <div class="split-2">
+          <div>
+            <p class="section-lead" style="margin-bottom: 16px;">
+              For generations, Nelson's Ice Cream has been a cherished landmark at 920 Olive St W in Stillwater, Minnesota. Known for its classic shack atmosphere and old-school ice cream charm, it captures everything people love about a warm Midwest summer evening.
+            </p>
+            <p class="section-lead">
+              Whether you're reminiscing about your favorite scoop or planning a future visit to Stillwater, vanilla remains the timeless standard at the heart of it all.
+            </p>
+          </div>
+
+          <div id="visit" class="visit-card">
+            <h3>Visit &amp; Contact Info</h3>
+            <ul class="visit-list">
+              <li><strong>Address:</strong> 920 Olive St W, Stillwater, MN 55082</li>
+              <li><strong>Phone:</strong> (651) 342-8895</li>
+              <li><strong>Status:</strong> Temporarily Closed (check seasonal updates before visiting)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Nelson's Ice Cream — Stillwater, MN</strong> • 920 Olive St W, Stillwater, MN 55082
+      </div>
+      <div>
+        Hours, menus, and prices vary by season—verify current availability before visiting.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      size: "double",
+      vessel: "waffle",
+      pairing: "classic",
+    };
+
+    const labels = {
+      size: {
+        single: "Single",
+        double: "Double",
+        monster: "Monster Shack Scoop",
+      },
+      vessel: {
+        waffle: "Waffle Cone",
+        sugar: "Sugar Cone",
+        cup: "Cup",
+      },
+      pairing: {
+        classic: "Pure Classic Vanilla",
+        fudge: "Hot Fudge & Vanilla",
+        berry: "Berry & Vanilla",
+        affogato: "Affogato-Style Vanilla",
+      },
+    };
+
+    const toppingColors = {
+      classic: "transparent",
+      fudge: "#432818",
+      berry: "#8d2b4d",
+      affogato: "#6f4e37",
+    };
+
+    const notes = {
+      classic: "Clean, velvety dairy sweetness with warm vanilla bean depth that lets the classic craft shine.",
+      fudge: "Warm, glossy dark fudge meets cold, creamy vanilla for the ultimate hot-and-cold contrast.",
+      berry: "Bright, tart berry notes lift the rich vanilla cream for a fresh Midwest summer finish.",
+      affogato: "Roasted espresso warmth melts gently into the vanilla, creating a bittersweet coffeehouse treat.",
+    };
+
+    function renderPreview() {
+      const stage = document.getElementById("previewStage");
+      const title = document.getElementById("previewTitle");
+      const note = document.getElementById("previewNote");
+
+      const scoopCount = state.size === "single" ? 1 : state.size === "double" ? 2 : 3;
+      const toppingColor = toppingColors[state.pairing];
+
+      stage.innerHTML = "";
+
+      for (let i = 0; i < scoopCount; i++) {
+        const scoop = document.createElement("div");
+        scoop.className = "scoop-ball";
+        if (state.size === "monster") {
+          scoop.style.transform = "scale(1.08)";
+        }
+        if (i === 0 && state.pairing !== "classic") {
+          const topping = document.createElement("div");
+          topping.className = "topping-dot";
+          topping.style.backgroundColor = toppingColor;
+          topping.style.opacity = "0.9";
+          scoop.appendChild(topping);
+        }
+        stage.appendChild(scoop);
+      }
+
+      const vessel = document.createElement("div");
+      if (state.vessel === "waffle") {
+        vessel.className = "vessel-waffle";
+      } else if (state.vessel === "sugar") {
+        vessel.className = "vessel-sugar";
+      } else {
+        vessel.className = "vessel-cup";
+        vessel.textContent = "Nelson's";
+      }
+      stage.appendChild(vessel);
+
+      title.textContent = `${labels.size[state.size]} ${labels.pairing[state.pairing]} in a ${labels.vessel[state.vessel]}`;
+      note.textContent = notes[state.pairing];
+    }
+
+    document.querySelectorAll(".option-row").forEach((row) => {
+      const group = row.dataset.group;
+      row.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          row.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          state[group] = btn.dataset.value;
+          renderPreview();
+        });
+      });
+    });
+
+    renderPreview();
+  </script>
+</body>
+</html>
